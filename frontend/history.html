@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELOCE — My Orders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav__logo">VELOCE</div>
+    <ul class="nav__links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="showroom.html">SHOWROOM</a></li>
+      <li><a href="order.html">ORDER</a></li>
+      <li><a href="history.html" class="active">MY ORDERS</a></li>
+    </ul>
+    <div class="nav__right">
+      <div class="nav__user" id="navUser" style="display:none">
+        <img id="navAvatar" src="" alt="" class="nav__avatar"/>
+        <span id="navName"></span>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">LOGIN</button>
+      <button class="btn-logout" id="logoutBtn" style="display:none" onclick="logout()">LOGOUT</button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero__bg"></div>
+    <h1 class="page-hero__title">MY ORDERS</h1>
+    <p class="page-hero__sub">Your Collection of Excellence</p>
+  </div>
+
+  <section class="history-section">
+
+    <!-- Not logged in state -->
+    <div class="login-required" id="historyLoginRequired" style="display:none">
+      <div class="login-required__icon">🔐</div>
+      <h3>Login Required</h3>
+      <p>Order history dekhne ke liye pehle login karein</p>
+      <button class="btn-primary" onclick="window.location.href='login.html'">LOGIN WITH GOOGLE</button>
+    </div>
+
+    <!-- Loading -->
+    <div class="history-loading" id="historyLoading" style="display:none">
+      <div class="loading-spinner"></div>
+      <p>Loading your orders...</p>
+    </div>
+
+    <!-- Empty state -->
+    <div class="history-empty" id="historyEmpty" style="display:none">
+      <div class="history-empty__icon">🏎️</div>
+      <h3>No Orders Yet</h3>
+      <p>Aapne abhi tak koi car order nahi ki</p>
+      <button class="btn-primary" onclick="window.location.href='showroom.html'">EXPLORE SHOWROOM →</button>
+    </div>
+
+    <!-- Orders grid -->
+    <div class="history-grid" id="historyGrid"></div>
+
+  </section>
+
+  <!-- Order Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="order-modal" id="orderModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-car-view">
+      <canvas id="modalCanvas"></canvas>
+    </div>
+    <div class="modal-body">
+      <p class="modal-brand" id="modalBrand"></p>
+      <h2 class="modal-car-name" id="modalCarName"></h2>
+      <div class="modal-divider"></div>
+      <div class="modal-details" id="modalDetails"></div>
+      <div class="modal-status-wrap">
+        <span class="modal-status" id="modalStatus"></span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__logo">VELOCE</div>
+    <p class="footer__copy">© 2026 VELOCE Luxury Cars</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="three-cars.js"></script>
+  <script src="script.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

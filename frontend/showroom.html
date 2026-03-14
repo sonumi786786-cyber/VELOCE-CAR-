@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELOCE — Showroom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav__logo">VELOCE</div>
+    <ul class="nav__links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="showroom.html" class="active">SHOWROOM</a></li>
+      <li><a href="order.html">ORDER</a></li>
+      <li><a href="history.html">MY ORDERS</a></li>
+    </ul>
+    <div class="nav__right">
+      <div class="nav__user" id="navUser" style="display:none">
+        <img id="navAvatar" src="" alt="" class="nav__avatar"/>
+        <span id="navName"></span>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">LOGIN</button>
+      <button class="btn-logout" id="logoutBtn" style="display:none" onclick="logout()">LOGOUT</button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero__bg"></div>
+    <h1 class="page-hero__title">SHOWROOM</h1>
+    <p class="page-hero__sub">12 Masterpieces of Engineering</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">ALL</button>
+    <button class="filter-btn" data-filter="ferrari">FERRARI</button>
+    <button class="filter-btn" data-filter="lamborghini">LAMBORGHINI</button>
+    <button class="filter-btn" data-filter="mclaren">McLAREN</button>
+    <button class="filter-btn" data-filter="porsche">PORSCHE</button>
+  </div>
+
+  <!-- CARS GRID -->
+  <section class="showroom-grid" id="showroomGrid">
+
+    <div class="showroom-card reveal" data-brand="ferrari">
+      <div class="showroom-card__viewer">
+        <canvas class="showroom-canvas" data-model="ferrari" data-color="#cc0000"></canvas>
+        <div class="showroom-card__badge">BESTSELLER</div>
+      </div>
+      <div class="showroom-card__body">
+        <div class="showroom-card__header">
+          <span class="showroom-card__brand">FERRARI</span>
+          <span class="showroom-card__year">2026</span>
+        </div>
+        <h3 class="showroom-card__name">SF90 Stradale</h3>
+        <div class="showroom-card__specs">
+          <span>1000 BHP</span><span>·</span>
+          <span>Hybrid V8</span><span>·</span>
+          <span>2.5s 0-100</span>
+        </div>
+        <div class="showroom-card__colors">
+          <span class="color-dot" style="background:#cc0000" data-color="#cc0000"></span>
+          <span class="color-dot" style="background:#1a1a1a" data-color="#1a1a1a"></span>
+          <span class="color-dot" style="background:#f5f0e8" data-color="#f5f0e8"></span>
+          <span class="color-dot" style="background:#ffd700" data-color="#ffd700"></span>
+        </div>
+        <div class="showroom-card__footer">
+          <span class="showroom-card__price">₹7.5 Crore</span>
+          <button class="btn-order" onclick="window.location.href='order.html?car=sf90&brand=Ferrari&price=75000000'">ORDER NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="showroom-card reveal delay-1" data-brand="ferrari">
+      <div class="showroom-card__viewer">
+        <canvas class="showroom-canvas" data-model="ferrari2" data-color="#ff6600"></canvas>
+      </div>
+      <div class="showroom-card__body">
+        <div class="showroom-card__header">
+          <span class="showroom-card__brand">FERRARI</span>
+          <span class="showroom-card__year">2026</span>
+        </div>
+        <h3 class="showroom-card__name">Roma Spider</h3>
+        <div class="showroom-card__specs">
+          <span>620 BHP</span><span>·</span>
+          <span>V8 Twin</span><span>·</span>
+          <span>3.4s 0-100</span>
+        </div>
+        <div class="showroom-card__colors">
+          <span class="color-dot" style="background:#ff6600" data-color="#ff6600"></span>
+          <span class="color-dot" style="background:#cc0000" data-color="#cc0000"></span>
+          <span class="color-dot" style="background:#c0c0c0" data-color="#c0c0c0"></span>
+        </div>
+        <div class="showroom-card__footer">
+          <span class="showroom-card__price">₹4.2 Crore</span>
+          <button class="btn-order" onclick="window.location.href='order.html?car=roma&brand=Ferrari&price=42000000'">ORDER NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="showroom-card reveal delay-2" data-brand="lamborghini">
+      <div class="showroom-card__viewer">
+        <canvas class="showroom-canvas" data-model="lambo" data-color="#ff6600"></canvas>
+        <div class="showroom-card__badge" style="background:#ff6600">NEW</div>
+      </div>
+      <div class="showroom-card__body">
+        <div class="showroom-card__header">
+          <span class="showroom-card__brand">LAMBORGHINI</span>
+          <span class="showroom-card__year">2026</span>
+        </div>
+        <h3 class="showroom-card__name">Huracán EVO</h3>
+        <div class="showroom-card__specs">
+          <span>640 BHP</span><span>·</span>
+          <span>V10 NA</span><span>·</span>
+          <span>2.9s 0-100</span>
+        </div>
+        <div class="showroom-card__colors">
+          <span class="color-dot" style="background:#ff6600" data-color="#ff6600"></span>
+          <span class="color-dot" style="background:#00ff88" data-color="#00ff88"></span>
+          <span class="color-dot" style="background:#ffdd00" data-color="#ffdd00"></span>
+          <span class="color-dot" style="background:#1a1a1a" data-color="#1a1a1a"></span>
+        </div>
+        <div class="showroom-card__footer">
+          <span class="showroom-card__price">₹3.7 Crore</span>
+          <button class="btn-order" onclick="window.location.href='order.html?car=huracan&brand=Lamborghini&price=37000000'">ORDER NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="showroom-card reveal" data-brand="lamborghini">
+      <div class="showroom-card__viewer">
+        <canvas class="showroom-canvas" data-model="lambo2" data-color="#ffdd00"></canvas>
+      </div>
+      <div class="showroom-card__body">
+        <div class="showroom-card__header">
+          <span class="showroom-card__brand">LAMBORGHINI</span>
+          <span class="showroom-card__year">2026</span>
+        </div>
+        <h3 class="showroom-card__name">Urus Performante</h3>
+        <div class="showroom-card__specs">
+          <span>666 BHP</span><span>·</span>
+          <span>V8 Twin</span><span>·</span>
+          <span>3.3s 0-100</span>
+        </div>
+        <div class="showroom-card__colors">
+          <span class="color-dot" style="background:#ffdd00" data-color="#ffdd00"></span>
+          <span class="color-dot" style="background:#cc0000" data-color="#cc0000"></span>
+          <span class="color-dot" style="background:#f5f0e8" data-color="#f5f0e8"></span>
+        </div>
+        <div class="showroom-card__footer">
+          <span class="showroom-card__price">₹4.0 Crore</span>
+          <button class="btn-order" onclick="window.location.href='order.html?car=urus&brand=Lamborghini&price=40000000'">ORDER NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="showroom-card reveal delay-1" data-brand="mclaren">
+      <div class="showroom-card__viewer">
+        <canvas class="showroom-canvas" data-model="mclaren" data-color="#ff8000"></canvas>
+      </div>
+      <div class="showroom-card__body">
+        <div class="showroom-card__header">
+          <span class="showroom-card__brand">McLAREN</span>
+          <span class="showroom-card__year">2026</span>
+        </div>
+        <h3 class="showroom-card__name">720S Spider</h3>
+        <div class="showroom-card__specs">
+          <span>720 BHP</span><span>·</span>
+          <span>V8 Twin</span><span>·</span>
+          <span>2.8s 0-100</span>
+        </div>
+        <div class="showroom-card__colors">
+          <span class="color-dot" style="background:#ff8000" data-color="#ff8000"></span>
+          <span class="color-dot" style="background:#1a1a1a" data-color="#1a1a1a"></span>
+          <span class="color-dot" style="background:#c0c0c0" data-color="#c0c0c0"></span>
+        </div>
+        <div class="showroom-card__footer">
+          <span class="showroom-card__price">₹5.2 Crore</span>
+          <button class="btn-order" onclick="window.location.href='order.html?car=720s&brand=McLaren&price=52000000'">ORDER NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="showroom-card reveal delay-2" data-brand="porsche">
+      <div class="showroom-card__viewer">
+        <canvas class="showroom-canvas" data-model="porsche" data-color="#c0c0c0"></canvas>
+      </div>
+      <div class="showroom-card__body">
+        <div class="showroom-card__header">
+          <span class="showroom-card__brand">PORSCHE</span>
+          <span class="showroom-card__year">2026</span>
+        </div>
+        <h3 class="showroom-card__name">911 GT3 RS</h3>
+        <div class="showroom-card__specs">
+          <span>525 BHP</span><span>·</span>
+          <span>Flat-6 NA</span><span>·</span>
+          <span>3.2s 0-100</span>
+        </div>
+        <div class="showroom-card__colors">
+          <span class="color-dot" style="background:#c0c0c0" data-color="#c0c0c0"></span>
+          <span class="color-dot" style="background:#ffffff" data-color="#ffffff"></span>
+          <span class="color-dot" style="background:#003366" data-color="#003366"></span>
+          <span class="color-dot" style="background:#cc0000" data-color="#cc0000"></span>
+        </div>
+        <div class="showroom-card__footer">
+          <span class="showroom-card__price">₹2.85 Crore</span>
+          <button class="btn-order" onclick="window.location.href='order.html?car=gt3rs&brand=Porsche&price=28500000'">ORDER NOW</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer__logo">VELOCE</div>
+    <p class="footer__tagline">The Art of Speed</p>
+    <div class="footer__line"></div>
+    <p class="footer__copy">© 2026 VELOCE Luxury Cars. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="three-cars.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELOCE — Order</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav__logo">VELOCE</div>
+    <ul class="nav__links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="showroom.html">SHOWROOM</a></li>
+      <li><a href="order.html" class="active">ORDER</a></li>
+      <li><a href="history.html">MY ORDERS</a></li>
+    </ul>
+    <div class="nav__right">
+      <div class="nav__user" id="navUser" style="display:none">
+        <img id="navAvatar" src="" alt="" class="nav__avatar"/>
+        <span id="navName"></span>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">LOGIN</button>
+      <button class="btn-logout" id="logoutBtn" style="display:none" onclick="logout()">LOGOUT</button>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero__bg"></div>
+    <h1 class="page-hero__title">ORDER YOUR CAR</h1>
+    <p class="page-hero__sub">Configure & Reserve Your Dream Machine</p>
+  </div>
+
+  <section class="order-section">
+    <div class="order-layout">
+
+      <!-- LEFT: 3D Preview -->
+      <div class="order-preview">
+        <div class="order-preview__canvas-wrap">
+          <canvas id="orderCanvas"></canvas>
+        </div>
+        <div class="order-preview__info">
+          <h3 id="previewCarName">Select a Car</h3>
+          <p id="previewCarSpecs" class="order-preview__specs"></p>
+          <p class="order-preview__price-label">STARTING FROM</p>
+          <p id="previewCarPrice" class="order-preview__price">—</p>
+        </div>
+        <div class="order-preview__colors" id="previewColors"></div>
+      </div>
+
+      <!-- RIGHT: Order Form -->
+      <div class="order-form-wrap">
+
+        <!-- Login Required Warning -->
+        <div class="login-required" id="loginRequired" style="display:none">
+          <div class="login-required__icon">🔐</div>
+          <h3>Login Required</h3>
+          <p>Order place karne ke liye pehle login karein</p>
+          <button class="btn-primary" onclick="window.location.href='login.html'">LOGIN WITH GOOGLE</button>
+        </div>
+
+        <form class="order-form" id="orderForm">
+          <h2 class="order-form__title">CONFIGURE YOUR ORDER</h2>
+
+          <!-- Car Selection -->
+          <div class="form-group">
+            <label>SELECT MODEL</label>
+            <select id="carSelect" name="carModel" onchange="updateCarPreview()">
+              <option value="">-- Choose your car --</option>
+              <option value="sf90|Ferrari SF90 Stradale|75000000|1000 BHP · Hybrid V8 · 2.5s" data-model="ferrari" data-color="#cc0000">Ferrari SF90 Stradale — ₹7.5 Cr</option>
+              <option value="roma|Ferrari Roma Spider|42000000|620 BHP · V8 Twin · 3.4s" data-model="ferrari2" data-color="#ff6600">Ferrari Roma Spider — ₹4.2 Cr</option>
+              <option value="huracan|Lamborghini Huracán EVO|37000000|640 BHP · V10 · 2.9s" data-model="lambo" data-color="#ff6600">Lamborghini Huracán EVO — ₹3.7 Cr</option>
+              <option value="urus|Lamborghini Urus Performante|40000000|666 BHP · V8 Twin · 3.3s" data-model="lambo2" data-color="#ffdd00">Lamborghini Urus Performante — ₹4.0 Cr</option>
+              <option value="720s|McLaren 720S Spider|52000000|720 BHP · V8 Twin · 2.8s" data-model="mclaren" data-color="#ff8000">McLaren 720S Spider — ₹5.2 Cr</option>
+              <option value="gt3rs|Porsche 911 GT3 RS|28500000|525 BHP · Flat-6 · 3.2s" data-model="porsche" data-color="#c0c0c0">Porsche 911 GT3 RS — ₹2.85 Cr</option>
+            </select>
+          </div>
+
+          <!-- Color -->
+          <div class="form-group">
+            <label>EXTERIOR COLOR</label>
+            <div class="color-picker" id="colorPicker">
+              <div class="color-option active" data-color="#cc0000" style="background:#cc0000" title="Rosso Corsa"></div>
+              <div class="color-option" data-color="#1a1a1a" style="background:#1a1a1a" title="Nero"></div>
+              <div class="color-option" data-color="#f5f0e8" style="background:#f5f0e8; border:1px solid #333" title="Bianco"></div>
+              <div class="color-option" data-color="#ffd700" style="background:#ffd700" title="Giallo"></div>
+              <div class="color-option" data-color="#003366" style="background:#003366" title="Blu"></div>
+              <div class="color-option" data-color="#c0c0c0" style="background:linear-gradient(135deg,#c0c0c0,#e8e8e8)" title="Argento"></div>
+            </div>
+            <input type="hidden" id="selectedColor" name="color" value="#cc0000"/>
+            <span class="color-name" id="colorName">Rosso Corsa</span>
+          </div>
+
+          <!-- Personal Details -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>FULL NAME <span class="req">*</span></label>
+              <input type="text" name="fullName" id="fullName" placeholder="Your name" required/>
+            </div>
+            <div class="form-group">
+              <label>PHONE <span class="req">*</span></label>
+              <input type="tel" name="phone" id="phone" placeholder="+91 XXXXX XXXXX" required/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>EMAIL <span class="req">*</span></label>
+            <input type="email" name="email" id="email" placeholder="your@email.com" required/>
+          </div>
+
+          <div class="form-group">
+            <label>DELIVERY ADDRESS <span class="req">*</span></label>
+            <textarea name="address" id="address" rows="3" placeholder="Full delivery address..." required></textarea>
+          </div>
+
+          <!-- Payment -->
+          <div class="form-group">
+            <label>PAYMENT MODE</label>
+            <select name="paymentMode" id="paymentMode">
+              <option value="full">Full Payment</option>
+              <option value="emi">EMI / Financing</option>
+              <option value="lease">Lease</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>SPECIAL REQUESTS</label>
+            <textarea name="specialRequests" id="specialRequests" rows="2" placeholder="Custom interiors, special delivery, etc..."></textarea>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="order-summary" id="orderSummary" style="display:none">
+            <h4>ORDER SUMMARY</h4>
+            <div class="summary-row">
+              <span>Model</span>
+              <span id="summaryModel">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Color</span>
+              <span id="summaryColor">—</span>
+            </div>
+            <div class="summary-row total">
+              <span>TOTAL</span>
+              <span id="summaryPrice">—</span>
+            </div>
+          </div>
+
+          <div class="form-banner" id="formMsg"></div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span id="submitTxt">PLACE ORDER</span>
+            <span class="loader" id="submitLoader" style="display:none"></span>
+          </button>
+        </form>
+
+        <!-- Success -->
+        <div class="order-success" id="orderSuccess" style="display:none">
+          <div class="order-success__icon">🏎️</div>
+          <h2>ORDER CONFIRMED!</h2>
+          <p id="successMsg">Your dream car is being prepared.</p>
+          <p class="order-success__id">Order ID: <span id="orderId"></span></p>
+          <button class="btn-primary" onclick="window.location.href='history.html'">VIEW MY ORDERS →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__logo">VELOCE</div>
+    <p class="footer__copy">© 2026 VELOCE Luxury Cars</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="three-cars.js"></script>
+  <script src="script.js"></script>
+  <script src="order.js"></script>
+</body>
+</html>

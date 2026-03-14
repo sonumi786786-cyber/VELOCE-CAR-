@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELOCE — Luxury Cars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo">VELOCE</div>
+    <ul class="nav__links">
+      <li><a href="index.html" class="active">HOME</a></li>
+      <li><a href="showroom.html">SHOWROOM</a></li>
+      <li><a href="order.html">ORDER</a></li>
+      <li><a href="history.html">MY ORDERS</a></li>
+    </ul>
+    <div class="nav__right">
+      <div class="nav__user" id="navUser" style="display:none">
+        <img id="navAvatar" src="" alt="" class="nav__avatar"/>
+        <span id="navName"></span>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">LOGIN</button>
+      <button class="btn-logout" id="logoutBtn" style="display:none" onclick="logout()">LOGOUT</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="heroCanvas"></canvas>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">ITALIAN EXCELLENCE · EST. 1947</p>
+      <h1 class="hero__title">
+        <span class="line">POWER</span>
+        <span class="line accent">REDEFINED</span>
+      </h1>
+      <p class="hero__sub">Where speed meets artistry. Where power meets soul.</p>
+      <div class="hero__btns">
+        <button class="btn-primary" onclick="window.location.href='showroom.html'">
+          EXPLORE MODELS
+          <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn-ghost" onclick="window.location.href='order.html'">
+          ORDER NOW
+        </button>
+      </div>
+    </div>
+
+    <div class="hero__scroll">
+      <span>SCROLL</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+
+    <!-- 3D Car Viewer -->
+    <div class="car3d-container" id="car3dContainer">
+      <canvas id="car3dCanvas"></canvas>
+      <div class="car3d__controls">
+        <span>DRAG TO ROTATE</span>
+        <div class="car3d__dots">
+          <span class="dot active" data-car="0"></span>
+          <span class="dot" data-car="1"></span>
+          <span class="dot" data-car="2"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat">
+      <span class="stat__num" data-target="458">0</span>
+      <span class="stat__unit">BHP</span>
+      <span class="stat__label">MAX POWER</span>
+    </div>
+    <div class="stat__divider"></div>
+    <div class="stat">
+      <span class="stat__num" data-target="2">0</span>
+      <span class="stat__unit">.9s</span>
+      <span class="stat__label">0-100 KM/H</span>
+    </div>
+    <div class="stat__divider"></div>
+    <div class="stat">
+      <span class="stat__num" data-target="340">0</span>
+      <span class="stat__unit">KM/H</span>
+      <span class="stat__label">TOP SPEED</span>
+    </div>
+    <div class="stat__divider"></div>
+    <div class="stat">
+      <span class="stat__num" data-target="12">0</span>
+      <span class="stat__unit"></span>
+      <span class="stat__label">MODELS</span>
+    </div>
+  </section>
+
+  <!-- FEATURED CARS -->
+  <section class="featured">
+    <div class="featured__header">
+      <p class="tag">COLLECTION 2026</p>
+      <h2 class="section-title">FEATURED MODELS</h2>
+    </div>
+
+    <div class="featured__grid">
+      <div class="car-card reveal" onclick="window.location.href='showroom.html'">
+        <div class="car-card__canvas-wrap">
+          <canvas class="mini-car-canvas" data-model="ferrari"></canvas>
+        </div>
+        <div class="car-card__info">
+          <span class="car-card__brand">FERRARI</span>
+          <h3 class="car-card__name">SF90 Stradale</h3>
+          <p class="car-card__power">1000 BHP · Hybrid</p>
+          <div class="car-card__footer">
+            <span class="car-card__price">₹7.5 Cr</span>
+            <button class="car-card__btn" onclick="event.stopPropagation(); window.location.href='order.html?car=sf90'">ORDER →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card reveal delay-1" onclick="window.location.href='showroom.html'">
+        <div class="car-card__canvas-wrap">
+          <canvas class="mini-car-canvas" data-model="lambo"></canvas>
+        </div>
+        <div class="car-card__info">
+          <span class="car-card__brand">LAMBORGHINI</span>
+          <h3 class="car-card__name">Huracán EVO</h3>
+          <p class="car-card__power">640 BHP · V10</p>
+          <div class="car-card__footer">
+            <span class="car-card__price">₹3.7 Cr</span>
+            <button class="car-card__btn" onclick="event.stopPropagation(); window.location.href='order.html?car=huracan'">ORDER →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card reveal delay-2" onclick="window.location.href='showroom.html'">
+        <div class="car-card__canvas-wrap">
+          <canvas class="mini-car-canvas" data-model="mclaren"></canvas>
+        </div>
+        <div class="car-card__info">
+          <span class="car-card__brand">McLAREN</span>
+          <h3 class="car-card__name">720S Spider</h3>
+          <p class="car-card__power">720 BHP · V8 Twin</p>
+          <div class="car-card__footer">
+            <span class="car-card__price">₹5.2 Cr</span>
+            <button class="car-card__btn" onclick="event.stopPropagation(); window.location.href='order.html?car=720s'">ORDER →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo">VELOCE</div>
+    <p class="footer__tagline">The Art of Speed</p>
+    <div class="footer__line"></div>
+    <p class="footer__copy">© 2026 VELOCE Luxury Cars. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="three-cars.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
